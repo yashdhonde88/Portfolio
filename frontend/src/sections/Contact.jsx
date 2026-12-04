@@ -184,7 +184,7 @@ const Contact = () => {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="Yash Dhonde"
+                  placeholder="Enter your name"
                   className={`w-full px-4 py-3 rounded-lg bg-[#030014]/90 border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#7042f8] transition-colors ${
                     errors.name ? 'border-rose-500' : 'border-[#2A0E61]'
                   }`}
@@ -199,7 +199,7 @@ const Contact = () => {
                   type="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="you@example.com"
+                  placeholder="Enter your email"
                   className={`w-full px-4 py-3 rounded-lg bg-[#030014]/90 border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#7042f8] transition-colors ${
                     errors.email ? 'border-rose-500' : 'border-[#2A0E61]'
                   }`}
@@ -214,7 +214,7 @@ const Contact = () => {
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
-                placeholder="Project Collaboration / Opportunity"
+                placeholder="Enter subject"
                 className={`w-full px-4 py-3 rounded-lg bg-[#030014]/90 border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#7042f8] transition-colors ${
                   errors.subject ? 'border-rose-500' : 'border-[#2A0E61]'
                 }`}
@@ -229,7 +229,7 @@ const Contact = () => {
                 rows={4}
                 value={formData.message}
                 onChange={handleChange}
-                placeholder="Tell me about your project or idea..."
+                placeholder="Write your message..."
                 className={`w-full px-4 py-3 rounded-lg bg-[#030014]/90 border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#7042f8] transition-colors ${
                   errors.message ? 'border-rose-500' : 'border-[#2A0E61]'
                 }`}
