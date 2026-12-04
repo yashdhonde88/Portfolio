@@ -13,23 +13,39 @@ dotenv.config()
 const app = express()
 const PORT = process.env.PORT || 5000
 
+const normalizeOrigin = (url = '') => url.trim().replace(/\/+$/, '')
+
 const configuredOrigins = process.env.CLIENT_URL
-  ? process.env.CLIENT_URL.split(',').map((url) => url.trim())
+  ? process.env.CLIENT_URL.split(',').map(normalizeOrigin).filter(Boolean)
   : []
 
+app.set('trust proxy', 1)
 app.use(helmet())
 app.use(
   cors({
     origin(origin, callback) {
       // Allow requests with no Origin (curl, Postman, same-origin proxy)
       if (!origin) return callback(null, true)
+
+      const cleanOrigin = normalizeOrigin(origin)
+
       // Allow any localhost / 127.0.0.1 port in development/preview
-      if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+      if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(cleanOrigin)) {
         return callback(null, true)
       }
-      if (configuredOrigins.includes(origin)) {
+
+      if (configuredOrigins.includes(cleanOrigin)) {
         return callback(null, true)
       }
+
+      // Allow Vercel preview deployments if CLIENT_URL is not set or uses vercel.app
+      if (
+        (configuredOrigins.length === 0 || configuredOrigins.some((o) => o.endsWith('.vercel.app'))) &&
+        /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(cleanOrigin)
+      ) {
+        return callback(null, true)
+      }
+
       return callback(new Error(`CORS blocked for origin: ${origin}`))
     },
   }),

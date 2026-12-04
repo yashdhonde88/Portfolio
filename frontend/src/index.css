@@ -1,5 +1,4 @@
 @import './assets/styles/animations.css';
-@import './assets/styles/responsive.css';
 
 @tailwind base;
 @tailwind components;

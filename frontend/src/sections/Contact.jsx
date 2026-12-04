@@ -53,7 +53,17 @@ const Contact = () => {
         subject: formData.subject.trim(),
         message: formData.message.trim(),
       })
-      setStatus({ type: 'success', message: res.message || 'Message submitted successfully!' })
+      if (res?.data?.emailSent === false) {
+        setStatus({
+          type: 'warning',
+          message: `Message saved, but email notification was not delivered: ${res.data.emailError || 'Check backend Resend configuration and restart backend.'}`,
+        })
+      } else {
+        setStatus({
+          type: 'success',
+          message: 'Message sent & email notification delivered!',
+        })
+      }
       setFormData({ name: '', email: '', subject: '', message: '' })
     } catch (error) {
       setStatus({
@@ -152,7 +162,9 @@ const Contact = () => {
               className={`p-4 rounded-xl mb-6 flex items-start gap-3 text-sm ${
                 status.type === 'success'
                   ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
-                  : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
+                  : status.type === 'warning'
+                    ? 'bg-amber-500/10 border border-amber-500/30 text-amber-300'
+                    : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
               }`}
             >
               {status.type === 'success' ? (
