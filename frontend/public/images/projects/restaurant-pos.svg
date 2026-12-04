@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <defs>
+    <linearGradient id="bgR" x1="0" y1="0" x2="800" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#030014"/>
+      <stop offset="100%" stop-color="#19083B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#bgR)"/>
+  <circle cx="220" cy="120" r="150" fill="#F59E0B" opacity="0.1"/>
+  <circle cx="640" cy="360" r="170" fill="#7042f8" opacity="0.22"/>
+  <rect x="44" y="38" width="712" height="404" rx="16" fill="#080322" stroke="#2A0E61" stroke-width="2"/>
+  <text x="72" y="76" fill="#B49BFF" font-family="Inter, sans-serif" font-size="14" font-weight="700">RESTAURANT POS // MERN SUITE</text>
+  <!-- Table Grid -->
+  <rect x="70" y="102" width="142" height="92" rx="10" fill="#11073A" stroke="#7042f8"/>
+  <text x="90" y="132" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="700">Table 01</text>
+  <text x="90" y="156" fill="#34D399" font-family="Inter, sans-serif" font-size="11">Active • ₹1,480</text>
+  <rect x="228" y="102" width="142" height="92" rx="10" fill="#0C052C" stroke="#2A0E61"/>
+  <text x="248" y="132" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="700">Table 02</text>
+  <text x="248" y="156" fill="#22D3EE" font-family="Inter, sans-serif" font-size="11">Served • ₹920</text>
+  <rect x="386" y="102" width="142" height="92" rx="10" fill="#0C052C" stroke="#2A0E61"/>
+  <text x="406" y="132" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="700">Table 03</text>
+  <text x="406" y="156" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="11">Available</text>
+  <!-- Menu Items -->
+  <rect x="70" y="214" width="458" height="206" rx="10" fill="#0C052C" stroke="#2A0E61"/>
+  <text x="90" y="244" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="700">Order Analytics &amp; Kitchen Queue</text>
+  <rect x="90" y="266" width="418" height="36" rx="8" fill="#140944"/>
+  <text x="106" y="289" fill="#E5E7EB" font-family="Inter, sans-serif" font-size="12">#ORD-402 • Paneer Tikka Combo</text>
+  <text x="444" y="289" fill="#34D399" font-family="Inter, sans-serif" font-size="12">READY</text>
+  <rect x="90" y="312" width="418" height="36" rx="8" fill="#140944"/>
+  <text x="106" y="335" fill="#E5E7EB" font-family="Inter, sans-serif" font-size="12">#ORD-403 • Masala Dosa x3</text>
+  <text x="430" y="335" fill="#FBBF24" font-family="Inter, sans-serif" font-size="12">COOKING</text>
+  <rect x="90" y="358" width="418" height="36" rx="8" fill="#140944"/>
+  <text x="106" y="381" fill="#E5E7EB" font-family="Inter, sans-serif" font-size="12">#ORD-404 • Cold Coffee x2</text>
+  <text x="434" y="381" fill="#22D3EE" font-family="Inter, sans-serif" font-size="12">QUEUED</text>
+  <!-- Invoice Sidebar -->
+  <rect x="546" y="102" width="190" height="318" rx="10" fill="#0C052C" stroke="#2A0E61"/>
+  <text x="566" y="134" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="700">Live Bill</text>
+  <line x1="566" y1="150" x2="716" y2="150" stroke="#2A0E61"/>
+  <text x="566" y="182" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">Subtotal</text>
+  <text x="668" y="182" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12">₹1,409</text>
+  <text x="566" y="210" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">GST (5%)</text>
+  <text x="676" y="210" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12">₹71</text>
+  <text x="566" y="256" fill="#B49BFF" font-family="Inter, sans-serif" font-size="13" font-weight="700">Total</text>
+  <text x="656" y="256" fill="#22D3EE" font-family="Inter, sans-serif" font-size="16" font-weight="800">₹1,480</text>
+  <rect x="566" y="356" width="150" height="42" rx="8" fill="#7042f8"/>
+  <text x="596" y="382" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="700">PRINT RECEIPT</text>
+</svg>

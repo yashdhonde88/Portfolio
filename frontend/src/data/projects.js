@@ -1,0 +1,58 @@
+export const fallbackProjects = [
+  {
+    slug: 'zerodha-clone',
+    name: 'Zerodha Kite Trading Platform',
+    category: 'Full Stack MERN',
+    description:
+      'A full-featured stock trading & market analytics platform inspired by Zerodha Kite — featuring real-time market watchlists, interactive holdings & positions dashboards, order execution modal, and responsive dark telemetry UI.',
+    image: '/images/projects/zerodha.svg',
+    technologies: ['React.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB'],
+    github: 'https://github.com/yashdhonde88',
+    demo: '#projects',
+    featured: true,
+    stars: 24,
+    order: 1,
+  },
+  {
+    slug: 'spotify-clone',
+    name: 'Spotify Cosmic Stream',
+    category: 'Frontend',
+    description:
+      'A sleek music streaming web application replicating core Spotify functionality — dynamic playlists, interactive audio playback bar, search & artist discovery, and spatial dark-mode UI.',
+    image: '/images/projects/spotify.svg',
+    technologies: ['React.js', 'Tailwind CSS', 'JavaScript', 'Framer Motion'],
+    github: 'https://github.com/yashdhonde88',
+    demo: '#projects',
+    featured: false,
+    stars: 18,
+    order: 2,
+  },
+  {
+    slug: 'restaurant-pos',
+    name: 'Restaurant POS & Billing System',
+    category: 'Full Stack MERN',
+    description:
+      'End-to-end point-of-sale platform for restaurants enabling live table tracking, menu order queues, automated GST billing, and daily revenue analytics persisted in MongoDB.',
+    image: '/images/projects/restaurant-pos.svg',
+    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
+    github: 'https://github.com/yashdhonde88',
+    demo: '#projects',
+    featured: false,
+    stars: 15,
+    order: 3,
+  },
+  {
+    slug: 'space-mern-portfolio',
+    name: 'Space MERN Developer Portfolio',
+    category: 'Full Stack MERN',
+    description:
+      'Interactive space-themed developer portfolio powered by the MERN stack, featuring a 3D animated starfield canvas, blackhole horizon shader, cosmic security lock, and MongoDB Atlas API integration.',
+    image: '/images/projects/portfolio.svg',
+    technologies: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB'],
+    github: 'https://github.com/yashdhonde88',
+    demo: '#home',
+    featured: false,
+    stars: 31,
+    order: 4,
+  },
+]

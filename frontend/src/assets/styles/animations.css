@@ -1,0 +1,133 @@
+:root {
+  --bg-main: #030014;
+  --bg-secondary: #09031D;
+  --bg-card: #0D0628;
+  --accent-primary: #7042f8;
+  --accent-secondary: #b49bff;
+  --accent-cyan: #22d3ee;
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  --border-glow: rgba(112, 66, 248, 0.4);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background-color: #030014;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #030014;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+*::selection {
+  background: #7042f8;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030014;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a0e61;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7042f8;
+}
+
+.glass-card {
+  background: rgba(3, 0, 20, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #2a0e61;
+  border-radius: 16px;
+}
+
+.cosmic-card {
+  background: linear-gradient(180deg, rgba(16, 8, 46, 0.72) 0%, rgba(3, 0, 20, 0.92) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #2a0e61;
+  box-shadow: 0 10px 35px -10px rgba(42, 14, 97, 0.45);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.cosmic-card:hover {
+  border-color: rgba(112, 66, 248, 0.7);
+  box-shadow: 0 0 30px rgba(112, 66, 248, 0.25);
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 6s ease-in-out infinite;
+}
+
+.animate-orbit {
+  animation: orbit-spin 36s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-spin-reverse 28s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-slow,
+  .animate-orbit,
+  .animate-orbit-reverse,
+  .animate-float-gentle {
+    animation: none !important;
+  }
+}
