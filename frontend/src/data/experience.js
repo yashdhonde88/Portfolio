@@ -1,37 +1,60 @@
 export const fallbackExperience = [
   {
-    title: 'Full Stack MERN Developer',
-    company: 'Independent & Open Source Projects',
-    duration: '2024 — Present',
-    type: 'fullstack',
+    title: 'Full Stack Engineer Intern',
+    company: 'Signimus Technologies',
+    duration: 'Sep 2026 – Present',
+    type: 'internship',
     description:
-      'Architecting full-stack MERN applications with RESTful Express APIs, MongoDB Atlas persistence, Helmet/XSS security hardening, and interactive cosmic React interfaces.',
+      'Contributing to full-stack web application development and feature implementation across responsive frontend interfaces and backend APIs.',
     responsibilities: [
-      'Built production-grade UI clones and full-stack POS & trading dashboards with React, Tailwind CSS, and Framer Motion',
-      'Designed secure Node.js + Express REST APIs with rate limiting, input sanitization, and MongoDB Mongoose schemas',
-      'Integrated responsive dark-mode layouts, 3D starfield effects, and real-time API state synchronization',
+      'Developing responsive user interfaces and reusable components using React.js, JavaScript, and Material UI',
+      'Working on backend APIs, database integration, and frontend-backend communication',
+      'Debugging application issues and improving code quality, functionality, and user experience',
     ],
     order: 1,
   },
   {
-    title: 'AI & Data Science Engineering Student',
-    company: 'Jaywantrao Sawant College of Engineering, Pune',
-    duration: '2023 — Present',
-    type: 'academic',
+    title: 'Artificial Intelligence Intern',
+    company: 'Codec Technologies Pvt. Ltd.',
+    duration: 'Jan 2026',
+    type: 'internship',
     description:
-      'Pursuing Bachelor of Engineering in Artificial Intelligence and Data Science, combining core computer science fundamentals with machine learning and modern web engineering.',
+      'Completed a one-month internship focused on Machine Learning, Deep Learning, and practical NLP workflows.',
     responsibilities: [
-      'Applying Python, C++, and data structures to build algorithmic and data-driven solutions',
-      'Exploring machine learning pipelines, data visualization, and intelligent web systems',
-      'Collaborating on technical projects bridging AI workflows with scalable MERN web platforms',
+      'Performed data preprocessing, exploratory data analysis, and model development for AI applications',
+      'Worked with Python, TensorFlow, Keras, and NLTK on practical AI and NLP tasks',
+      'Applied Machine Learning and Deep Learning concepts to end-to-end experimental pipelines',
     ],
     order: 2,
   },
 ]
 
-export const education = {
-  degree: 'BE in Artificial Intelligence and Data Science',
-  college: 'Jaywantrao Sawant College of Engineering',
-  location: 'Pune, India',
-  period: '2023 — 2027',
-}
+export const educationHistory = [
+  {
+    degree: 'B.E. in Artificial Intelligence and Data Science',
+    institution: 'Jaywantrao Sawant College of Engineering (JSCOE), Pune',
+    period: '2023 – 2027',
+    score: 'CGPA: 8.33 / 10',
+  },
+  {
+    degree: 'Higher Secondary Education (HSC)',
+    institution: 'Pragat Mahavidyalay',
+    period: '2022 – 2023',
+    score: 'Percentage: 62%',
+  },
+  {
+    degree: 'Secondary Education (SSC)',
+    institution: 'Shri Shivaji Vidhyalay',
+    period: '2020 – 2021',
+    score: 'Percentage: 72%',
+  },
+]
+
+export const certifications = [
+  { title: 'Full Stack Web Development', issuer: 'Apna College' },
+  { title: 'Python Basics', issuer: 'HackerRank' },
+  { title: 'Generative AI Course', issuer: 'Certification' },
+  { title: 'REST API Development with Node.js', issuer: 'Certification' },
+  { title: 'SEBI Investor Exam', issuer: 'Participation' },
+  { title: 'IBM Z Datathon', issuer: 'Participation' },
+]

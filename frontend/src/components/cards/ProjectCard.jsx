@@ -17,6 +17,9 @@ const ProjectCard = ({ project, onStar, starring }) => {
           <img
             src={project.image}
             alt={project.name}
+            width="800"
+            height="480"
+            decoding="async"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             loading="lazy"
           />

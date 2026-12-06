@@ -10,12 +10,13 @@ const StarCanvas = () => {
     if (!ctx) return
 
     let animationFrameId
+    let isPageVisible = !document.hidden
     let width = (canvas.width = window.innerWidth)
     let height = (canvas.height = window.innerHeight)
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    const STAR_COUNT = Math.min(1200, Math.floor((width * height) / 1600))
+    const STAR_COUNT = width < 640 ? 400 : Math.min(950, Math.floor((width * height) / 1800))
     const stars = Array.from({ length: STAR_COUNT }, () => {
       // Uniform distribution in a 3D sphere of radius 1.2
       const u = Math.random()
@@ -104,15 +105,25 @@ const StarCanvas = () => {
         ctx.fill()
       }
 
-      if (!prefersReducedMotion) {
+      if (!prefersReducedMotion && isPageVisible) {
         animationFrameId = requestAnimationFrame(render)
       }
     }
+
+    const handleVisibility = () => {
+      isPageVisible = !document.hidden
+      if (isPageVisible && !prefersReducedMotion) {
+        cancelAnimationFrame(animationFrameId)
+        animationFrameId = requestAnimationFrame(render)
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
 
     animationFrameId = requestAnimationFrame(render)
 
     return () => {
       cancelAnimationFrame(animationFrameId)
+      document.removeEventListener('visibilitychange', handleVisibility)
       window.removeEventListener('resize', handleResize)
       window.removeEventListener('mousemove', handleMouseMove)
     }

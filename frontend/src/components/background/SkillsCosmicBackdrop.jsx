@@ -14,6 +14,7 @@ const SkillsCosmicBackdrop = () => {
     if (!ctx) return
 
     let frameId
+    let inView = false
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     const resize = () => {
@@ -145,15 +146,28 @@ const SkillsCosmicBackdrop = () => {
         ctx.fill()
       }
 
-      if (!prefersReducedMotion) {
+      if (!prefersReducedMotion && inView && !document.hidden) {
         frameId = requestAnimationFrame(draw)
       }
     }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting
+        if (inView && !prefersReducedMotion) {
+          cancelAnimationFrame(frameId)
+          frameId = requestAnimationFrame(draw)
+        }
+      },
+      { threshold: 0.01 },
+    )
+    observer.observe(canvas)
 
     frameId = requestAnimationFrame(draw)
 
     return () => {
       cancelAnimationFrame(frameId)
+      observer.disconnect()
       window.removeEventListener('resize', resize)
       window.removeEventListener('mousemove', handleMouseMove)
       window.removeEventListener('mouseleave', handleMouseLeave)

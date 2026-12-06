@@ -46,22 +46,22 @@ const AnimatedProfilePortrait = ({
       {/* Ambient Deep Space Aura */}
       <div
         aria-hidden="true"
-        className="absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-[#7042f8]/35 via-[#b49bff]/20 to-cyan-500/30 blur-3xl animate-pulse-slow pointer-events-none"
+        className="absolute w-56 h-56 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-[#7042f8]/35 via-[#b49bff]/20 to-cyan-500/30 blur-3xl animate-pulse-slow pointer-events-none"
       />
 
       {/* Outer Orbiting Ring + Satellite Stars */}
       <div
         aria-hidden="true"
-        className="absolute w-[310px] h-[310px] sm:w-[356px] sm:h-[356px] rounded-full border border-dashed border-[#7042f8]/40 animate-orbit pointer-events-none"
+        className="absolute w-[245px] h-[245px] sm:w-[346px] sm:h-[346px] rounded-full border border-dashed border-[#7042f8]/40 animate-orbit pointer-events-none"
       >
-        <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
-        <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#b49bff] shadow-[0_0_10px_#b49bff]" />
+        <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
+        <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#b49bff] shadow-[0_0_10px_#b49bff]" />
       </div>
 
       {/* Counter-Rotating Inner Ring */}
       <div
         aria-hidden="true"
-        className="absolute w-[280px] h-[280px] sm:w-[322px] sm:h-[322px] rounded-full border border-[#2A0E61]/80 animate-orbit-reverse pointer-events-none"
+        className="absolute w-[222px] h-[222px] sm:w-[314px] sm:h-[314px] rounded-full border border-[#2A0E61]/80 animate-orbit-reverse pointer-events-none"
       >
         <span className="absolute top-1/2 -right-1 -translate-y-1/2 w-2 h-2 rounded-full bg-purple-400 shadow-[0_0_10px_#7042f8]" />
       </div>
@@ -74,7 +74,7 @@ const AnimatedProfilePortrait = ({
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
         animate={{ y: [0, -8, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-        className="relative group w-[240px] h-[290px] sm:w-[270px] sm:h-[325px] rounded-[26px] p-[2.5px] cursor-pointer shadow-[0_0_45px_rgba(112,66,248,0.4)]"
+        className="relative group w-[205px] h-[248px] sm:w-[270px] sm:h-[325px] rounded-[24px] sm:rounded-[26px] p-[2.5px] cursor-pointer shadow-[0_0_40px_rgba(112,66,248,0.4)]"
       >
         {/* Spinning Conic Plasma Border */}
         <div
@@ -95,6 +95,10 @@ const AnimatedProfilePortrait = ({
           <motion.img
             src={src}
             alt={alt}
+            width="270"
+            height="325"
+            loading="lazy"
+            decoding="async"
             whileHover={{ scale: 1.06 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
             className="w-full h-full object-cover object-top filter contrast-[1.04] saturate-[1.06]"

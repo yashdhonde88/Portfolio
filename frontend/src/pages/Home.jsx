@@ -1,20 +1,20 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import Navbar from '@/components/layout/Navbar'
-import Footer from '@/components/layout/Footer'
-import ScrollToTop from '@/components/common/ScrollToTop'
 import StarCanvas from '@/components/background/StarCanvas'
 import Hero from '@/sections/Hero'
-import About from '@/sections/About'
-import Skills from '@/sections/Skills'
-import Encryption from '@/sections/Encryption'
-import Projects from '@/sections/Projects'
-import Experience from '@/sections/Experience'
-import Education from '@/sections/Education'
-import Contact from '@/sections/Contact'
 import { fetchPortfolioData, starProjectBySlug } from '@/services/portfolioService'
 import { fallbackProjects } from '@/data/projects'
 import { fallbackSkills } from '@/data/skills'
 import { fallbackExperience } from '@/data/experience'
+
+const About = lazy(() => import('@/sections/About'))
+const Skills = lazy(() => import('@/sections/Skills'))
+const Projects = lazy(() => import('@/sections/Projects'))
+const Experience = lazy(() => import('@/sections/Experience'))
+const Education = lazy(() => import('@/sections/Education'))
+const Contact = lazy(() => import('@/sections/Contact'))
+const Footer = lazy(() => import('@/components/layout/Footer'))
+const ScrollToTop = lazy(() => import('@/components/common/ScrollToTop'))
 
 const dedupeBy = (items, getKey) => {
   const seen = new Set()
@@ -84,20 +84,23 @@ const Home = () => {
       <Navbar />
       <main className="relative z-10 flex flex-col">
         <Hero />
-        <About />
-        <Skills skills={skills} />
-        <Encryption />
-        <Projects
-          projects={projects}
-          dataSource={dataSource}
-          onStarProject={handleStarProject}
-        />
-        <Experience experience={experience} />
-        <Education />
-        <Contact />
+        <Suspense fallback={null}>
+          <About />
+          <Skills skills={skills} />
+          <Projects
+            projects={projects}
+            dataSource={dataSource}
+            onStarProject={handleStarProject}
+          />
+          <Experience experience={experience} />
+          <Education />
+          <Contact />
+        </Suspense>
       </main>
-      <Footer />
-      <ScrollToTop />
+      <Suspense fallback={null}>
+        <Footer />
+        <ScrollToTop />
+      </Suspense>
     </div>
   )
 }

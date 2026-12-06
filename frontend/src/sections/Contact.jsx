@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, Github, Linkedin, Send, AlertCircle, CheckCircle, Sparkles } from 'lucide-react'
+import { Mail, Phone, MapPin, Github, Linkedin, Send, AlertCircle, CheckCircle, Sparkles } from 'lucide-react'
 import { submitContact } from '@/services/portfolioService'
 import { personalInfo } from '@/data/personalInfo'
 
@@ -83,6 +83,18 @@ const Contact = () => {
       href: `mailto:${personalInfo.email}`,
     },
     {
+      icon: Phone,
+      label: 'Phone',
+      value: personalInfo.phone,
+      href: `tel:${personalInfo.phone.replace(/\s+/g, '')}`,
+    },
+    {
+      icon: MapPin,
+      label: 'Location',
+      value: personalInfo.location,
+      href: '#contact',
+    },
+    {
       icon: Github,
       label: 'GitHub',
       value: 'github.com/yashdhonde88',
@@ -99,9 +111,9 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="relative z-20 py-24 px-6 sm:px-10 max-w-6xl mx-auto"
+      className="relative z-20 py-14 sm:py-24 px-4 sm:px-10 max-w-6xl mx-auto"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
         {/* Left Info Column */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -151,7 +163,7 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="lg:col-span-7 cosmic-card p-6 sm:p-8 rounded-2xl"
+          className="lg:col-span-7 cosmic-card p-5 sm:p-8 rounded-2xl"
         >
           <h3 className="text-xl font-bold text-white mb-6">Send a Message</h3>
 
@@ -179,13 +191,14 @@ const Contact = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1.5">Full Name</label>
+                <label htmlFor="contact-name" className="block text-xs font-medium text-gray-300 mb-1.5">Full Name</label>
                 <input
+                  id="contact-name"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Enter your name"
-                  className={`w-full px-4 py-3 rounded-lg bg-[#030014]/90 border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#7042f8] transition-colors ${
+                  className={`w-full px-4 py-3 rounded-lg bg-[#030014]/90 border text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#7042f8] transition-colors ${
                     errors.name ? 'border-rose-500' : 'border-[#2A0E61]'
                   }`}
                 />
@@ -193,14 +206,15 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1.5">Email Address</label>
+                <label htmlFor="contact-email" className="block text-xs font-medium text-gray-300 mb-1.5">Email Address</label>
                 <input
+                  id="contact-email"
                   name="email"
                   type="email"
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Enter your email"
-                  className={`w-full px-4 py-3 rounded-lg bg-[#030014]/90 border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#7042f8] transition-colors ${
+                  className={`w-full px-4 py-3 rounded-lg bg-[#030014]/90 border text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#7042f8] transition-colors ${
                     errors.email ? 'border-rose-500' : 'border-[#2A0E61]'
                   }`}
                 />
@@ -209,13 +223,14 @@ const Contact = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-gray-300 mb-1.5">Subject</label>
+              <label htmlFor="contact-subject" className="block text-xs font-medium text-gray-300 mb-1.5">Subject</label>
               <input
+                id="contact-subject"
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
                 placeholder="Enter subject"
-                className={`w-full px-4 py-3 rounded-lg bg-[#030014]/90 border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#7042f8] transition-colors ${
+                className={`w-full px-4 py-3 rounded-lg bg-[#030014]/90 border text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#7042f8] transition-colors ${
                   errors.subject ? 'border-rose-500' : 'border-[#2A0E61]'
                 }`}
               />
@@ -223,14 +238,15 @@ const Contact = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-gray-300 mb-1.5">Message</label>
+              <label htmlFor="contact-message" className="block text-xs font-medium text-gray-300 mb-1.5">Message</label>
               <textarea
+                id="contact-message"
                 name="message"
                 rows={4}
                 value={formData.message}
                 onChange={handleChange}
                 placeholder="Write your message..."
-                className={`w-full px-4 py-3 rounded-lg bg-[#030014]/90 border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#7042f8] transition-colors ${
+                className={`w-full px-4 py-3 rounded-lg bg-[#030014]/90 border text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#7042f8] transition-colors ${
                   errors.message ? 'border-rose-500' : 'border-[#2A0E61]'
                 }`}
               />

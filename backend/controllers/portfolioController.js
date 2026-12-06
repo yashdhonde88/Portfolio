@@ -43,23 +43,27 @@ export const seedDatabase = async () => {
   if (!isDBConnected()) return
 
   try {
-    // Clean any duplicates from earlier concurrent runs
+    // Clean any duplicates from earlier runs
     await Promise.all([
       removeDuplicateDocs(Project, 'slug'),
       removeDuplicateDocs(Skill, 'name'),
       removeDuplicateDocs(Experience, 'title'),
     ])
 
-    // Remove obsolete skills no longer in seedSkills (e.g. removed technologies)
-    await Skill.deleteMany({ name: { $nin: seedSkills.map((s) => s.name) } })
+    // Prune obsolete items no longer in resume-aligned seed data
+    await Promise.all([
+      Project.deleteMany({ slug: { $nin: seedProjects.map((p) => p.slug) } }),
+      Skill.deleteMany({ name: { $nin: seedSkills.map((s) => s.name) } }),
+      Experience.deleteMany({ title: { $nin: seedExperience.map((e) => e.title) } }),
+    ])
 
-    // Idempotent upserts so concurrent server restarts never create duplicates
+    // Idempotent upserts (preserving existing star counts on projects)
     await Promise.all([
       Project.bulkWrite(
-        seedProjects.map((item) => ({
+        seedProjects.map(({ stars, ...rest }) => ({
           updateOne: {
-            filter: { slug: item.slug },
-            update: { $setOnInsert: item },
+            filter: { slug: rest.slug },
+            update: { $set: rest, $setOnInsert: { stars } },
             upsert: true,
           },
         })),
@@ -77,7 +81,7 @@ export const seedDatabase = async () => {
         seedExperience.map((item) => ({
           updateOne: {
             filter: { title: item.title },
-            update: { $setOnInsert: item },
+            update: { $set: item },
             upsert: true,
           },
         })),

@@ -13,42 +13,34 @@
   <circle cx="620" cy="140" r="180" fill="#1DB954" opacity="0.14"/>
   <circle cx="200" cy="360" r="150" fill="#7042f8" opacity="0.2"/>
   <rect x="44" y="38" width="712" height="404" rx="16" fill="#080322" stroke="#2A0E61" stroke-width="2"/>
-  <!-- Sidebar -->
-  <rect x="64" y="58" width="170" height="304" rx="10" fill="#0C052C" stroke="#2A0E61"/>
+  <!-- Left API Endpoints Panel -->
+  <rect x="64" y="58" width="212" height="364" rx="10" fill="#0C052C" stroke="#2A0E61"/>
   <circle cx="92" cy="88" r="12" fill="#1DB954"/>
-  <text x="114" y="93" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="700">Spotify UI</text>
-  <rect x="80" y="122" width="138" height="28" rx="6" fill="#180B46"/>
-  <text x="92" y="140" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12">Discover Weekly</text>
-  <text x="92" y="176" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">Liked Songs</text>
-  <text x="92" y="206" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">Cosmic Lo-Fi</text>
-  <text x="92" y="236" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">Coding Focus</text>
-  <!-- Album Hero Banner -->
-  <rect x="252" y="58" width="484" height="148" rx="12" fill="url(#accentS)" fill-opacity="0.18" stroke="#2A0E61"/>
-  <rect x="274" y="78" width="108" height="108" rx="12" fill="#140944" stroke="#7042f8"/>
-  <circle cx="328" cy="132" r="28" fill="#1DB954" fill-opacity="0.25" stroke="#1DB954" stroke-width="2"/>
-  <polygon points="322,120 342,132 322,144" fill="#1DB954"/>
-  <text x="404" y="114" fill="#22D3EE" font-family="Inter, sans-serif" font-size="11" font-weight="700">PLAYLIST // AUDIO STREAM</text>
-  <text x="404" y="146" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="24" font-weight="800">Interstellar Beats</text>
-  <text x="404" y="172" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">32 Tracks • React Player Engine</text>
-  <!-- Track Cards -->
-  <rect x="252" y="224" width="150" height="138" rx="10" fill="#0C052C" stroke="#2A0E61"/>
-  <rect x="266" y="238" width="122" height="72" rx="8" fill="#1A0B4B"/>
-  <text x="266" y="330" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">Midnight Orbit</text>
-  <text x="266" y="348" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="10">Synthwave</text>
+  <text x="114" y="93" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="700">Spotify API</text>
+  <rect x="78" y="118" width="184" height="34" rx="6" fill="#133429" stroke="#1DB954" stroke-opacity="0.5"/>
+  <text x="88" y="139" fill="#34D399" font-family="Inter, sans-serif" font-size="11" font-weight="700">POST /api/auth/register</text>
+  <rect x="78" y="162" width="184" height="34" rx="6" fill="#140944"/>
+  <text x="88" y="183" fill="#B49BFF" font-family="Inter, sans-serif" font-size="11" font-weight="600">POST /api/auth/login</text>
+  <rect x="78" y="206" width="184" height="34" rx="6" fill="#140944"/>
+  <text x="88" y="227" fill="#22D3EE" font-family="Inter, sans-serif" font-size="11" font-weight="600">POST /api/music/upload</text>
+  <rect x="78" y="250" width="184" height="34" rx="6" fill="#140944"/>
+  <text x="88" y="271" fill="#E5E7EB" font-family="Inter, sans-serif" font-size="11" font-weight="600">GET /api/music/album</text>
+  <rect x="78" y="310" width="184" height="92" rx="8" fill="#09031D" stroke="#2A0E61"/>
+  <text x="90" y="334" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="10" font-weight="700">SECURITY &amp; STORAGE</text>
+  <text x="90" y="356" fill="#34D399" font-family="Inter, sans-serif" font-size="11">• JWT + bcryptjs</text>
+  <text x="90" y="376" fill="#22D3EE" font-family="Inter, sans-serif" font-size="11">• Multer + ImageKit</text>
+  <text x="90" y="396" fill="#B49BFF" font-family="Inter, sans-serif" font-size="11">• MongoDB Mongoose</text>
+  <!-- Right Banner + Response JSON -->
+  <rect x="294" y="58" width="442" height="148" rx="12" fill="url(#accentS)" fill-opacity="0.16" stroke="#2A0E61"/>
+  <text x="318" y="98" fill="#1DB954" font-family="Inter, sans-serif" font-size="11" font-weight="700">NODE.JS // EXPRESS REST ARCHITECTURE</text>
+  <text x="318" y="132" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="24" font-weight="800">Spotify Backend</text>
+  <text x="318" y="162" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">Auth, Streaming Media Uploads &amp; Mongoose Models</text>
 
-  <rect x="419" y="224" width="150" height="138" rx="10" fill="#0C052C" stroke="#2A0E61"/>
-  <rect x="433" y="238" width="122" height="72" rx="8" fill="#112A3E"/>
-  <text x="433" y="330" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">Deep Space</text>
-  <text x="433" y="348" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="10">Ambient</text>
-
-  <rect x="586" y="224" width="150" height="138" rx="10" fill="#0C052C" stroke="#2A0E61"/>
-  <rect x="600" y="238" width="122" height="72" rx="8" fill="#133429"/>
-  <text x="600" y="330" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">Nebula Drift</text>
-  <text x="600" y="348" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="10">Electronic</text>
-  <!-- Bottom Player Bar -->
-  <rect x="64" y="376" width="672" height="48" rx="10" fill="#11073A" stroke="#2A0E61"/>
-  <circle cx="400" cy="400" r="14" fill="#1DB954"/>
-  <polygon points="396,393 407,400 396,407" fill="#030014"/>
-  <rect x="260" y="397" width="110" height="6" rx="3" fill="#2A0E61"/>
-  <rect x="260" y="397" width="72" height="6" rx="3" fill="#1DB954"/>
+  <rect x="294" y="224" width="442" height="198" rx="12" fill="#09031D" stroke="#2A0E61"/>
+  <text x="318" y="256" fill="#22D3EE" font-family="monospace" font-size="13">{</text>
+  <text x="338" y="282" fill="#B49BFF" font-family="monospace" font-size="13">"status": 201,</text>
+  <text x="338" y="308" fill="#34D399" font-family="monospace" font-size="13">"auth": "JWT + bcryptjs verified",</text>
+  <text x="338" y="334" fill="#E5E7EB" font-family="monospace" font-size="13">"media": "Multer -&gt; ImageKit CDN",</text>
+  <text x="338" y="360" fill="#E5E7EB" font-family="monospace" font-size="13">"database": "MongoDB + Mongoose"</text>
+  <text x="318" y="388" fill="#22D3EE" font-family="monospace" font-size="13">}</text>
 </svg>

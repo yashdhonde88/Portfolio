@@ -5,7 +5,7 @@ const Experience = ({ experience = [] }) => {
   return (
     <section
       id="experience"
-      className="relative z-20 py-20 px-6 sm:px-10 max-w-5xl mx-auto"
+      className="relative z-20 py-14 sm:py-20 px-4 sm:px-10 max-w-5xl mx-auto"
     >
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -22,7 +22,7 @@ const Experience = ({ experience = [] }) => {
         </p>
       </motion.div>
 
-      <div className="relative space-y-8 before:absolute before:left-[19px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-[#7042f8] before:via-[#2A0E61] before:to-cyan-500/40">
+      <div className="relative space-y-6 sm:space-y-8 before:absolute before:left-[15px] sm:before:left-[19px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-[#7042f8] before:via-[#2A0E61] before:to-cyan-500/40">
         {experience.map((item, idx) => (
           <motion.div
             key={item.title + idx}
@@ -30,13 +30,13 @@ const Experience = ({ experience = [] }) => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, delay: idx * 0.1 }}
-            className="relative pl-12"
+            className="relative pl-10 sm:pl-12"
           >
-            <div className="absolute left-0 top-5 w-10 h-10 rounded-full bg-[#09031D] border border-[#7042f8] shadow-[0_0_18px_rgba(112,66,248,0.6)] flex items-center justify-center text-[#b49bff]">
-              <Briefcase className="w-4 h-4" />
+            <div className="absolute left-0 top-5 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#09031D] border border-[#7042f8] shadow-[0_0_18px_rgba(112,66,248,0.6)] flex items-center justify-center text-[#b49bff]">
+              <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
 
-            <div className="cosmic-card rounded-2xl p-6 sm:p-8">
+            <div className="cosmic-card rounded-2xl p-5 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
                 <div>
                   <h3 className="text-xl font-bold text-white">{item.title}</h3>

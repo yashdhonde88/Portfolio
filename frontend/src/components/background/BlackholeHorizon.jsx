@@ -1,8 +1,114 @@
 import { useEffect, useRef } from 'react'
 
+const VERTEX_SHADER = `
+  attribute vec2 a_position;
+  varying vec2 v_uv;
+  void main() {
+    v_uv = a_position * 0.5 + 0.5;
+    gl_Position = vec4(a_position, 0.0, 1.0);
+  }
+`
+
+const FRAGMENT_SHADER = `
+  precision highp float;
+  varying vec2 v_uv;
+  uniform vec2 u_resolution;
+  uniform float u_time;
+
+  float hash(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash(i);
+    float b = hash(i + vec2(1.0, 0.0));
+    float c = hash(i + vec2(0.0, 1.0));
+    float d = hash(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  }
+
+  float fbm(vec2 p) {
+    float v = 0.0;
+    float a = 0.5;
+    mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+    for (int i = 0; i < 5; i++) {
+      v += a * noise(p);
+      p = rot * p * 2.02;
+      a *= 0.5;
+    }
+    return v;
+  }
+
+  void main() {
+    vec2 aspect = vec2(u_resolution.x / max(u_resolution.y, 1.0), 1.0);
+    // Anchor blackhole center right along the top navbar so only the lower half-circle dips below
+    vec2 center = vec2(0.5, 0.84);
+    vec2 p = (v_uv - center) * aspect;
+
+    float r = length(p);
+    float bhRadius = 0.31;
+
+    float angle = atan(p.y, p.x);
+
+    // Swirling turbulent plasma along the lower half-circle photon ring
+    float ringDist = abs(r - bhRadius * 1.12);
+    float ringBand = exp(-ringDist * 14.0);
+    float outerHalo = exp(-max(r - bhRadius, 0.0) * 4.5);
+
+    float swirlNoise = fbm(vec2(angle * 2.8 - u_time * 0.45, r * 11.0 - u_time * 0.55));
+    float fineStreaks = fbm(vec2(angle * 5.2 + u_time * 0.35, r * 18.0 - u_time * 0.8));
+
+    // Wide horizontal accretion disk across the top edge
+    float diskY = p.y - 0.01;
+    float diskThickness = exp(-abs(diskY) * 22.0);
+    float diskWideGlow = exp(-abs(diskY) * 8.0);
+    float diskFadeX = exp(-abs(p.x) * 0.82);
+    float diskNoise = fbm(vec2(p.x * 4.5 - u_time * 0.5, diskY * 14.0 + u_time * 0.2));
+
+    float diskIntensity = (diskThickness * 0.98 + diskWideGlow * 0.42) * diskFadeX * (0.55 + 0.75 * diskNoise);
+
+    // Strictly mask to the lower half-circle (p.y <= 0) for a true half-circle blackhole arc
+    float lowerHalfMask = smoothstep(0.06, -0.05, p.y);
+    float ringIntensity = (ringBand * (0.7 + 0.7 * swirlNoise) + outerHalo * 0.45 * fineStreaks) * lowerHalfMask;
+
+    float intensity = ringIntensity * 1.32 + diskIntensity;
+
+    // Dark semi-circular event horizon shadow void inside the half-circle
+    float shadow = smoothstep(bhRadius * 0.88, bhRadius * 1.08, r);
+    intensity *= mix(0.03, 1.0, shadow);
+
+    // Keep upper center dark inside the pocket above the half-circle
+    float innerPocket = smoothstep(bhRadius * 0.96, bhRadius * 0.76, r) * smoothstep(-0.04, 0.08, p.y);
+    intensity *= (1.0 - innerPocket * 0.94);
+
+    // Color ramp: deep space void -> electric violet -> bright lavender -> incandescent white
+    vec3 voidCol = vec3(0.0118, 0.0, 0.0784); // #030014
+    vec3 deepPurple = vec3(0.439, 0.259, 0.973); // #7042f8
+    vec3 magentaViolet = vec3(0.753, 0.518, 0.988); // #c084fc
+    vec3 hotCore = vec3(0.98, 0.91, 1.0);
+
+    vec3 col = voidCol;
+    col = mix(col, deepPurple, clamp(intensity * 1.25, 0.0, 1.0));
+    col = mix(col, magentaViolet, clamp((intensity - 0.32) * 1.45, 0.0, 1.0));
+    col = mix(col, hotCore, clamp((intensity - 0.68) * 1.9, 0.0, 1.0));
+
+    // Smooth edge fade into #030014 at bottom and sides
+    float edgeFadeY = smoothstep(0.0, 0.26, v_uv.y);
+    float edgeFadeX = smoothstep(0.0, 0.12, v_uv.x) * smoothstep(1.0, 0.88, v_uv.x);
+    float alpha = clamp(intensity * 1.35, 0.0, 1.0) * edgeFadeY * edgeFadeX;
+
+    gl_FragColor = vec4(col, alpha);
+  }
+`
+
 /**
- * Recreates the iconic top blackhole event-horizon arc from spaceportfolio.netlify.app
- * using a crisp animated plasma ring & cosmic singularity canvas + layered CSS aura.
+ * GPU WebGL GLSL Gargantua-style gravitational-lensed blackhole shader
+ * matching spaceportfolio.netlify.app with smooth FBM swirling plasma.
  */
 const BlackholeHorizon = () => {
   const canvasRef = useRef(null)
@@ -10,108 +116,111 @@ const BlackholeHorizon = () => {
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
 
-    let frameId
+    const gl = canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'high-performance' })
+    if (!gl) return
+
+    const compile = (type, source) => {
+      const shader = gl.createShader(type)
+      if (!shader) return null
+      gl.shaderSource(shader, source)
+      gl.compileShader(shader)
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        gl.deleteShader(shader)
+        return null
+      }
+      return shader
+    }
+
+    const vs = compile(gl.VERTEX_SHADER, VERTEX_SHADER)
+    const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT_SHADER)
+    if (!vs || !fs) return
+
+    const program = gl.createProgram()
+    if (!program) return
+    gl.attachShader(program, vs)
+    gl.attachShader(program, fs)
+    gl.linkProgram(program)
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+
+    gl.useProgram(program)
+
+    const buffer = gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+      gl.STATIC_DRAW,
+    )
+
+    const posLoc = gl.getAttribLocation(program, 'a_position')
+    gl.enableVertexAttribArray(posLoc)
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0)
+
+    const resLoc = gl.getUniformLocation(program, 'u_resolution')
+    const timeLoc = gl.getUniformLocation(program, 'u_time')
+
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let frameId
+    let inView = true
+    const startTime = performance.now()
 
     const resize = () => {
-      canvas.width = canvas.offsetWidth * Math.min(window.devicePixelRatio || 1, 2)
-      canvas.height = canvas.offsetHeight * Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75)
+      canvas.width = Math.max(1, Math.floor(canvas.offsetWidth * dpr))
+      canvas.height = Math.max(1, Math.floor(canvas.offsetHeight * dpr))
+      gl.viewport(0, 0, canvas.width, canvas.height)
     }
     resize()
     window.addEventListener('resize', resize)
 
-    const particles = Array.from({ length: 160 }, () => ({
-      angle: Math.random() * Math.PI * 2,
-      radiusFactor: 0.72 + Math.random() * 0.34,
-      speed: 0.002 + Math.random() * 0.005,
-      size: 0.8 + Math.random() * 2,
-      hue: Math.random() > 0.35 ? '168, 85, 247' : '34, 211, 238',
-      alpha: 0.25 + Math.random() * 0.65,
-    }))
+    const render = (now) => {
+      const elapsed = prefersReducedMotion ? 1.5 : (now - startTime) * 0.001
+      gl.clearColor(0, 0, 0, 0)
+      gl.clear(gl.COLOR_BUFFER_BIT)
+      gl.uniform2f(resLoc, canvas.width, canvas.height)
+      gl.uniform1f(timeLoc, elapsed)
+      gl.drawArrays(gl.TRIANGLES, 0, 6)
 
-    const draw = (t) => {
-      const w = canvas.width
-      const h = canvas.height
-      ctx.clearRect(0, 0, w, h)
-
-      const cx = w / 2
-      const cy = h * 0.04
-      const rx = Math.min(w * 0.44, 620)
-      const ry = Math.min(h * 0.5, 210)
-
-      // Outer accretion aura
-      const auraGrad = ctx.createRadialGradient(cx, cy + ry * 0.15, rx * 0.2, cx, cy + ry * 0.2, rx * 1.1)
-      auraGrad.addColorStop(0, 'rgba(112, 66, 248, 0.36)')
-      auraGrad.addColorStop(0.42, 'rgba(139, 92, 246, 0.18)')
-      auraGrad.addColorStop(0.75, 'rgba(34, 211, 238, 0.06)')
-      auraGrad.addColorStop(1, 'rgba(3, 0, 20, 0)')
-
-      ctx.fillStyle = auraGrad
-      ctx.fillRect(0, 0, w, h)
-
-      // Swirling plasma rings around the event horizon
-      for (let ring = 0; ring < 3; ring++) {
-        ctx.beginPath()
-        const offset = ring * 12
-        const pulse = Math.sin(t * 0.0012 + ring) * 3
-        ctx.ellipse(cx, cy, rx + offset + pulse, ry + offset * 0.45, 0, 0.08 * Math.PI, 0.92 * Math.PI)
-        const strokeGrad = ctx.createLinearGradient(cx - rx, cy, cx + rx, cy)
-        strokeGrad.addColorStop(0, 'rgba(112, 66, 248, 0)')
-        strokeGrad.addColorStop(0.25, ring === 0 ? 'rgba(180, 155, 255, 0.85)' : 'rgba(112, 66, 248, 0.45)')
-        strokeGrad.addColorStop(0.5, 'rgba(232, 121, 249, 0.9)')
-        strokeGrad.addColorStop(0.75, ring === 0 ? 'rgba(34, 211, 238, 0.65)' : 'rgba(112, 66, 248, 0.45)')
-        strokeGrad.addColorStop(1, 'rgba(34, 211, 238, 0)')
-        ctx.strokeStyle = strokeGrad
-        ctx.lineWidth = ring === 0 ? 3 : 1.5
-        ctx.stroke()
-      }
-
-      // Singularity dark core masking upper inner arc
-      const coreGrad = ctx.createRadialGradient(cx, cy - ry * 0.08, rx * 0.1, cx, cy, rx * 0.82)
-      coreGrad.addColorStop(0, 'rgba(3, 0, 20, 0.98)')
-      coreGrad.addColorStop(0.72, 'rgba(3, 0, 20, 0.9)')
-      coreGrad.addColorStop(1, 'rgba(3, 0, 20, 0)')
-      ctx.beginPath()
-      ctx.ellipse(cx, cy, rx * 0.92, ry * 0.88, 0, 0, Math.PI * 2)
-      ctx.fillStyle = coreGrad
-      ctx.fill()
-
-      // Orbiting plasma dust along lower event horizon arc
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i]
-        if (!prefersReducedMotion) p.angle += p.speed
-        const px = cx + Math.cos(p.angle) * rx * p.radiusFactor
-        const py = cy + Math.sin(p.angle) * ry * p.radiusFactor
-        if (py < cy - 10) continue
-
-        ctx.beginPath()
-        ctx.arc(px, py, p.size, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`
-        ctx.fill()
-      }
-
-      if (!prefersReducedMotion) {
-        frameId = requestAnimationFrame(draw)
+      if (!prefersReducedMotion && inView && !document.hidden) {
+        frameId = requestAnimationFrame(render)
       }
     }
 
-    frameId = requestAnimationFrame(draw)
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting
+        if (inView && !prefersReducedMotion) {
+          cancelAnimationFrame(frameId)
+          frameId = requestAnimationFrame(render)
+        }
+      },
+      { threshold: 0.01 },
+    )
+    observer.observe(canvas)
+
+    frameId = requestAnimationFrame(render)
+
     return () => {
       cancelAnimationFrame(frameId)
+      observer.disconnect()
       window.removeEventListener('resize', resize)
+      gl.deleteBuffer(buffer)
+      gl.deleteProgram(program)
+      gl.deleteShader(vs)
+      gl.deleteShader(fs)
     }
   }, [])
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-0 left-0 w-full h-[400px] z-[2] overflow-hidden select-none"
+      className="pointer-events-none absolute top-0 left-0 w-full h-[290px] sm:h-[380px] z-[2] overflow-hidden select-none"
     >
-      <canvas ref={canvasRef} className="w-full h-full" />
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#030014] to-transparent" />
+      {/* Subtle CSS Nebula Fallback Backdrop */}
+      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[260px] rounded-full bg-[#7042f8]/25 blur-[95px]" />
+      <canvas ref={canvasRef} className="relative w-full h-full" />
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#030014] to-transparent" />
     </div>
   )
 }

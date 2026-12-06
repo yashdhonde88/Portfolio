@@ -7,8 +7,8 @@ const ORBIT_NODES = [
   { icon: 'mongodb', label: 'MongoDB', x: '84%', y: '56%', delay: 0.8 },
   { icon: 'express', label: 'Express', x: '20%', y: '78%', delay: 1.2 },
   { icon: 'tailwind', label: 'Tailwind', x: '72%', y: '82%', delay: 1.6 },
-  { icon: 'javascript', label: 'JavaScript', x: '10%', y: '48%', delay: 0.6 },
-  { icon: 'python', label: 'Python', x: '48%', y: '8%', delay: 1.0 },
+  { icon: 'javascript', label: 'JavaScript', x: '11%', y: '48%', delay: 0.6 },
+  { icon: 'python', label: 'Python', x: '48%', y: '10%', delay: 1.0 },
   { icon: 'git', label: 'Git', x: '50%', y: '88%', delay: 1.4 },
 ]
 
@@ -21,10 +21,10 @@ const HeroOrbitVisual = () => {
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.8, delay: 0.4 }}
-      className="relative w-full max-w-[520px] aspect-square flex items-center justify-center select-none"
+      className="relative w-full max-w-[305px] sm:max-w-[430px] lg:max-w-[500px] aspect-square flex items-center justify-center select-none"
     >
       {/* Ambient cosmic glow */}
-      <div className="absolute inset-8 rounded-full bg-gradient-to-tr from-[#7042f8]/30 via-[#2A0E61]/25 to-cyan-500/20 blur-3xl animate-pulse-slow" />
+      <div className="absolute inset-6 sm:inset-8 rounded-full bg-gradient-to-tr from-[#7042f8]/30 via-[#2A0E61]/25 to-cyan-500/20 blur-3xl animate-pulse-slow" />
 
       {/* Outer dashed orbital ring */}
       <div className="absolute w-[84%] h-[84%] rounded-full border border-dashed border-[#7042f8]/35 animate-orbit" />
@@ -55,7 +55,7 @@ const HeroOrbitVisual = () => {
         animate={{ y: [0, -6, 0] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
         whileHover={{ scale: 1.07 }}
-        className="relative z-10 w-36 h-36 sm:w-44 sm:h-44 rounded-full p-[3px] shadow-[0_0_50px_rgba(112,66,248,0.55)] cursor-pointer group"
+        className="relative z-10 w-24 h-24 sm:w-36 sm:h-36 lg:w-44 lg:h-44 rounded-full p-[2.5px] sm:p-[3px] shadow-[0_0_40px_rgba(112,66,248,0.55)] cursor-pointer group"
       >
         <div
           aria-hidden="true"
@@ -71,8 +71,12 @@ const HeroOrbitVisual = () => {
         </div>
         <div className="relative w-full h-full rounded-full overflow-hidden bg-[#030014] border-2 border-[#030014]">
           <img
-            src="/images/profile.jpg"
-            alt="Yash Dhonde"
+            src="/images/profile-thumb.jpg"
+            alt="Yash Devendra Dhonde"
+            width="176"
+            height="176"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#030014]/70 via-transparent to-[#7042f8]/15 pointer-events-none" />
@@ -84,7 +88,7 @@ const HeroOrbitVisual = () => {
         <motion.div
           key={node.icon}
           style={{ left: node.x, top: node.y }}
-          animate={{ y: [0, -8, 0] }}
+          animate={{ y: [0, -6, 0] }}
           transition={{
             duration: 3.6,
             repeat: Infinity,
@@ -95,8 +99,8 @@ const HeroOrbitVisual = () => {
           title={node.label}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-20 group"
         >
-          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#09031D]/90 border border-[#2A0E61] group-hover:border-[#7042f8] shadow-[0_0_20px_rgba(42,14,97,0.65)] group-hover:shadow-[0_0_25px_rgba(112,66,248,0.6)] flex items-center justify-center backdrop-blur-md transition-all duration-300">
-            <TechIcon icon={node.icon} className="w-6 h-6 sm:w-7 sm:h-7" />
+          <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl bg-[#09031D]/90 border border-[#2A0E61] group-hover:border-[#7042f8] shadow-[0_0_16px_rgba(42,14,97,0.65)] group-hover:shadow-[0_0_25px_rgba(112,66,248,0.6)] flex items-center justify-center backdrop-blur-md transition-all duration-300">
+            <TechIcon icon={node.icon} className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" />
           </div>
           <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-1/2 -translate-x-1/2 -bottom-7 px-2 py-0.5 rounded bg-[#09031D] border border-[#7042f8]/50 text-[10px] text-purple-200 whitespace-nowrap">
             {node.label}

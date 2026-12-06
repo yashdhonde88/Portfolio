@@ -1,12 +1,12 @@
 export const seedProjects = [
   {
-    slug: 'zerodha-clone',
-    name: 'Zerodha Kite Trading Platform',
-    category: 'Full Stack MERN',
+    slug: 'spotify-backend',
+    name: 'Spotify Backend',
+    category: 'Backend & API',
     description:
-      'A full-featured stock trading & market analytics platform inspired by Zerodha Kite — featuring real-time market watchlists, interactive holdings & positions dashboards, order execution modal, and responsive dark telemetry UI.',
-    image: '/images/projects/zerodha.svg',
-    technologies: ['React.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB'],
+      'Developed a scalable backend application for a music streaming platform using Node.js, Express.js, and RESTful APIs. Integrated MongoDB with Mongoose, JWT authentication, bcryptjs password hashing, and media uploads via Multer and ImageKit.',
+    image: '/images/projects/spotify.svg',
+    technologies: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'bcryptjs', 'Multer', 'ImageKit'],
     github: 'https://github.com/yashdhonde88',
     demo: '#projects',
     featured: true,
@@ -14,105 +14,93 @@ export const seedProjects = [
     order: 1,
   },
   {
-    slug: 'spotify-clone',
-    name: 'Spotify Cosmic Stream',
-    category: 'Frontend',
-    description:
-      'A sleek music streaming web application replicating core Spotify functionality — dynamic playlists, interactive audio playback bar, search & artist discovery, and spatial dark-mode UI.',
-    image: '/images/projects/spotify.svg',
-    technologies: ['React.js', 'Tailwind CSS', 'JavaScript', 'Framer Motion'],
-    github: 'https://github.com/yashdhonde88',
-    demo: '#projects',
-    featured: false,
-    stars: 18,
-    order: 2,
-  },
-  {
-    slug: 'restaurant-pos',
-    name: 'Restaurant POS & Billing System',
+    slug: 'zoom-video-chat',
+    name: 'Zoom - Video Chat Application',
     category: 'Full Stack MERN',
     description:
-      'End-to-end point-of-sale platform for restaurants enabling live table tracking, menu order queues, automated GST billing, and daily revenue analytics persisted in MongoDB.',
-    image: '/images/projects/restaurant-pos.svg',
-    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
+      'Developed a browser-based video conferencing application with full frontend and backend components using the MERN stack. Integrated MongoDB for persistent data storage and structured modular components for maintainability.',
+    image: '/images/projects/zoom.svg',
+    technologies: ['MERN Stack', 'React.js', 'Node.js', 'Express.js', 'MongoDB'],
     github: 'https://github.com/yashdhonde88',
     demo: '#projects',
-    featured: false,
-    stars: 15,
-    order: 3,
+    featured: true,
+    stars: 21,
+    order: 2,
   },
   {
     slug: 'space-mern-portfolio',
     name: 'Space MERN Developer Portfolio',
     category: 'Full Stack MERN',
     description:
-      'Interactive space-themed developer portfolio powered by the MERN stack, featuring a 3D animated starfield canvas, blackhole horizon shader, cosmic security lock, and MongoDB Atlas API integration.',
+      'Interactive space-themed developer portfolio built on the MERN stack featuring a 3D animated starfield canvas, blackhole horizon effect, MongoDB Atlas persistence, and real-time Resend contact email notifications.',
     image: '/images/projects/portfolio.svg',
-    technologies: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB'],
+    technologies: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Resend'],
     github: 'https://github.com/yashdhonde88',
     demo: '#home',
     featured: false,
     stars: 31,
-    order: 4,
+    order: 3,
   },
 ]
 
 export const seedSkills = [
-  // Row 1 — Core Web & Frontend (wide pyramid base, matching spaceportfolio.netlify.app)
-  { name: 'HTML 5', icon: 'html', category: 'Frontend', row: 1, color: '#E34F26', order: 1 },
-  { name: 'CSS 3', icon: 'css', category: 'Frontend', row: 1, color: '#1572B6', order: 2 },
+  // Row 1 — Frontend
+  { name: 'HTML5', icon: 'html', category: 'Frontend', row: 1, color: '#E34F26', order: 1 },
+  { name: 'CSS3', icon: 'css', category: 'Frontend', row: 1, color: '#1572B6', order: 2 },
   { name: 'JavaScript', icon: 'javascript', category: 'Frontend', row: 1, color: '#F7DF1E', order: 3 },
-  { name: 'Tailwind CSS', icon: 'tailwind', category: 'Frontend', row: 1, color: '#38BDF8', order: 4 },
-  { name: 'React.js', icon: 'react', category: 'Frontend', row: 1, color: '#61DAFB', order: 5 },
-  { name: 'Framer Motion', icon: 'framer', category: 'Frontend', row: 1, color: '#BB4B96', order: 6 },
-  { name: 'Vite', icon: 'vite', category: 'Frontend', row: 1, color: '#646CFF', order: 7 },
+  { name: 'React.js', icon: 'react', category: 'Frontend', row: 1, color: '#61DAFB', order: 4 },
+  { name: 'Material UI', icon: 'mui', category: 'Frontend', row: 1, color: '#007FFF', order: 5 },
+  { name: 'Bootstrap', icon: 'bootstrap', category: 'Frontend', row: 1, color: '#7952B3', order: 6 },
+  { name: 'Tailwind CSS', icon: 'tailwind', category: 'Frontend', row: 1, color: '#38BDF8', order: 7 },
+  { name: 'Framer Motion', icon: 'framer', category: 'Frontend', row: 1, color: '#BB4B96', order: 8 },
 
-  // Row 2 — MERN & Backend Databases
+  // Row 2 — Backend, Auth & Databases
   { name: 'Node.js', icon: 'node', category: 'Backend', row: 2, color: '#68A063', order: 1 },
   { name: 'Express.js', icon: 'express', category: 'Backend', row: 2, color: '#FFFFFF', order: 2 },
   { name: 'MongoDB', icon: 'mongodb', category: 'Backend', row: 2, color: '#47A248', order: 3 },
-  { name: 'MySQL', icon: 'mysql', category: 'Backend', row: 2, color: '#4479A1', order: 4 },
-  { name: 'REST APIs', icon: 'api', category: 'Backend', row: 2, color: '#22D3EE', order: 5 },
-  { name: 'JWT Auth', icon: 'jwt', category: 'Backend', row: 2, color: '#D63AFF', order: 6 },
-  { name: 'Postman', icon: 'postman', category: 'Backend', row: 2, color: '#FF6C37', order: 7 },
+  { name: 'Mongoose', icon: 'mongoose', category: 'Backend', row: 2, color: '#880000', order: 4 },
+  { name: 'MySQL', icon: 'mysql', category: 'Backend', row: 2, color: '#4479A1', order: 5 },
+  { name: 'REST APIs', icon: 'api', category: 'Backend', row: 2, color: '#22D3EE', order: 6 },
+  { name: 'JWT', icon: 'jwt', category: 'Backend', row: 2, color: '#D63AFF', order: 7 },
+  { name: 'bcryptjs', icon: 'bcrypt', category: 'Backend', row: 2, color: '#10B981', order: 8 },
 
-  // Row 3 — DevOps & Developer Tools
-  { name: 'Docker', icon: 'docker', category: 'Tools', row: 3, color: '#2496ED', order: 1 },
-  { name: 'Git', icon: 'git', category: 'Tools', row: 3, color: '#F05032', order: 2 },
-  { name: 'GitHub', icon: 'github', category: 'Tools', row: 3, color: '#FFFFFF', order: 3 },
-  { name: 'VS Code', icon: 'vscode', category: 'Tools', row: 3, color: '#007ACC', order: 4 },
+  // Row 3 — Developer Tools
+  { name: 'Git', icon: 'git', category: 'Tools', row: 3, color: '#F05032', order: 1 },
+  { name: 'GitHub', icon: 'github', category: 'Tools', row: 3, color: '#FFFFFF', order: 2 },
+  { name: 'VS Code', icon: 'vscode', category: 'Tools', row: 3, color: '#007ACC', order: 3 },
+  { name: 'Docker', icon: 'docker', category: 'Tools', row: 3, color: '#2496ED', order: 4 },
 
-  // Row 4 — Core Languages
-  { name: 'Python', icon: 'python', category: 'AI & Languages', row: 4, color: '#3776AB', order: 1 },
-  { name: 'C++', icon: 'cpp', category: 'AI & Languages', row: 4, color: '#00599C', order: 2 },
+  // Row 4 — Programming Languages
+  { name: 'C++', icon: 'cpp', category: 'Languages', row: 4, color: '#00599C', order: 1 },
+  { name: 'Python', icon: 'python', category: 'Languages', row: 4, color: '#3776AB', order: 2 },
 ]
 
 export const seedExperience = [
   {
-    title: 'Full Stack MERN Developer',
-    company: 'Independent & Open Source Projects',
-    duration: '2024 — Present',
-    type: 'fullstack',
+    title: 'Full Stack Engineer Intern',
+    company: 'Signimus Technologies',
+    duration: 'Sep 2026 – Present',
+    type: 'internship',
     description:
-      'Architecting full-stack MERN applications with RESTful Express APIs, MongoDB Atlas persistence, Helmet/XSS security hardening, and interactive cosmic React interfaces.',
+      'Contributing to full-stack web application development and feature implementation across responsive frontend interfaces and backend APIs.',
     responsibilities: [
-      'Built production-grade UI clones and full-stack POS & trading dashboards with React, Tailwind CSS, and Framer Motion',
-      'Designed secure Node.js + Express REST APIs with rate limiting, input sanitization, and MongoDB Mongoose schemas',
-      'Integrated responsive dark-mode layouts, 3D starfield effects, and real-time API state synchronization',
+      'Developing responsive user interfaces and reusable components using React.js, JavaScript, and Material UI',
+      'Working on backend APIs, database integration, and frontend-backend communication',
+      'Debugging application issues and improving code quality, functionality, and user experience',
     ],
     order: 1,
   },
   {
-    title: 'AI & Data Science Engineering Student',
-    company: 'Jaywantrao Sawant College of Engineering, Pune',
-    duration: '2023 — Present',
-    type: 'academic',
+    title: 'Artificial Intelligence Intern',
+    company: 'Codec Technologies Pvt. Ltd.',
+    duration: 'Jan 2026',
+    type: 'internship',
     description:
-      'Pursuing Bachelor of Engineering in Artificial Intelligence and Data Science, combining core computer science fundamentals with machine learning and modern web engineering.',
+      'Completed a one-month internship focused on Machine Learning, Deep Learning, and practical NLP workflows.',
     responsibilities: [
-      'Applying Python, C++, and data structures to build algorithmic and data-driven solutions',
-      'Exploring machine learning pipelines, data visualization, and intelligent web systems',
-      'Collaborating on technical projects bridging AI workflows with scalable MERN web platforms',
+      'Performed data preprocessing, exploratory data analysis, and model development for AI applications',
+      'Worked with Python, TensorFlow, Keras, and NLTK on practical AI and NLP tasks',
+      'Applied Machine Learning and Deep Learning concepts to end-to-end experimental pipelines',
     ],
     order: 2,
   },

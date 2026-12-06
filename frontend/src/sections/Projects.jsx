@@ -27,7 +27,7 @@ const Projects = ({ projects = [], dataSource = 'fallback', onStarProject }) => 
   return (
     <section
       id="projects"
-      className="relative z-20 flex flex-col items-center justify-center py-24 px-6 sm:px-10 max-w-7xl mx-auto"
+      className="relative z-20 flex flex-col items-center justify-center py-14 sm:py-24 px-4 sm:px-10 max-w-7xl mx-auto"
     >
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
@@ -70,7 +70,7 @@ const Projects = ({ projects = [], dataSource = 'fallback', onStarProject }) => 
       </div>
 
       {/* Projects Grid */}
-      <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+      <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         {filteredProjects.map((project) => (
           <ProjectCard
             key={project.slug || project.name}

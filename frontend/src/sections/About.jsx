@@ -1,27 +1,27 @@
 import { motion } from 'framer-motion'
-import { Sparkles, GraduationCap, MapPin, Cpu, Layers } from 'lucide-react'
+import { Sparkles, GraduationCap, MapPin, Briefcase, Layers } from 'lucide-react'
 import { personalInfo } from '@/data/personalInfo'
 import AnimatedProfilePortrait from '@/components/visuals/AnimatedProfilePortrait'
 
 const HIGHLIGHTS = [
-  { icon: Layers, label: 'Stack', value: 'MERN (MongoDB, Express, React, Node)' },
-  { icon: Cpu, label: 'Specialization', value: 'AI & Data Science Engineering' },
-  { icon: GraduationCap, label: 'Degree', value: 'BE in AI & Data Science' },
-  { icon: MapPin, label: 'Location', value: 'Pune, India' },
+  { icon: Briefcase, label: 'Current Role', value: 'Full Stack Engineer Intern @ Signimus' },
+  { icon: Layers, label: 'Core Stack', value: 'MERN, REST APIs, Material UI, JWT' },
+  { icon: GraduationCap, label: 'Education', value: 'B.E. AI & Data Science (CGPA: 8.33/10)' },
+  { icon: MapPin, label: 'Location', value: 'Pune, Maharashtra, India' },
 ]
 
 const About = () => {
   return (
     <section
       id="about"
-      className="relative z-20 py-14 px-6 sm:px-12 lg:px-20 max-w-7xl mx-auto"
+      className="relative z-20 py-10 sm:py-14 px-4 sm:px-12 lg:px-20 max-w-7xl mx-auto"
     >
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.6 }}
-        className="cosmic-card rounded-2xl p-7 sm:p-10 lg:p-12 overflow-hidden relative"
+        className="cosmic-card rounded-2xl p-5 sm:p-10 lg:p-12 overflow-hidden relative"
       >
         <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#7042f8]/20 blur-[90px] pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-cyan-500/15 blur-[90px] pointer-events-none" />
@@ -33,28 +33,30 @@ const About = () => {
           </div>
 
           {/* Right Bio & Highlights Grid */}
-          <div className="lg:col-span-7 flex flex-col">
-            <div className="Welcome-box py-[6px] px-[12px] border border-[#7042f88b] mb-5">
+          <div className="lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left">
+            <div className="Welcome-box py-[6px] px-[12px] border border-[#7042f88b] mb-4 sm:mb-5">
               <Sparkles className="text-[#b49bff] mr-2 h-4 w-4" />
               <span className="Welcome-text text-[12px] font-medium">About Me</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-              Engineering{' '}
+            <h2 className="text-2xl sm:text-4xl font-bold text-white mb-4">
+              {personalInfo.shortName} —{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
-                Full-Stack
+                MERN &amp; AI
               </span>{' '}
-              &amp; Intelligent Systems
+              Developer
             </h2>
 
             <p className="text-gray-400 text-sm sm:text-base leading-relaxed mb-7">
-              I&apos;m <span className="text-white font-semibold">{personalInfo.name}</span>, pursuing{' '}
-              <span className="text-purple-300">{personalInfo.education}</span> at{' '}
-              {personalInfo.college}. I craft responsive MERN applications backed by clean REST APIs,
-              secure MongoDB schemas, and sleek interactive interfaces.
+              I&apos;m <span className="text-white font-semibold">{personalInfo.name}</span>, a{' '}
+              {personalInfo.education} student at{' '}
+              <span className="text-purple-300">{personalInfo.college}</span>. With hands-on
+              internship experience at Signimus Technologies and Codec Technologies, I build
+              responsive UIs with React &amp; Material UI and scalable Node.js/Express/MongoDB APIs
+              backed by strong DSA and OOP fundamentals.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-left">
               {HIGHLIGHTS.map((item, idx) => (
                 <motion.div
                   key={item.label}
